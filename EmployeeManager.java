@@ -14,16 +14,16 @@ public class EmployeeManager {
 
     public void addEmployee(Employee employee) {
         if (searchEmployeeById(employee.getId()) != null) {
-            System.out.println("Employee with this ID already exists.");
+            System.out.println("[ERROR] Employee with this ID already exists.");
             return;
         }
         employees.add(employee);
-        System.out.println("Employee added successfully.");
+        System.out.println("[SUCCESS] Employee added successfully.");
     }
 
     public void viewAllEmployees() {
         if (employees.isEmpty()) {
-            System.out.println("No employee records found.");
+            System.out.println("[INFO] No employee records found.");
             return;
         }
 
@@ -43,23 +43,14 @@ public class EmployeeManager {
 
     public ArrayList<Employee> searchEmployeeByName(String name) {
         ArrayList<Employee> result = new ArrayList<>();
+
         for (Employee employee : employees) {
             if (employee.getName().toLowerCase().contains(name.toLowerCase())) {
                 result.add(employee);
             }
         }
-        return result;
-    }
 
-    public boolean deleteEmployee(int id) {
-        Employee employee = searchEmployeeById(id);
-        if (employee != null) {
-            employees.remove(employee);
-            System.out.println("Employee deleted successfully.");
-            return true;
-        }
-        System.out.println("Employee not found.");
-        return false;
+        return result;
     }
 
     public boolean updateEmployee(int id, String name, int age, String phone,
@@ -68,7 +59,7 @@ public class EmployeeManager {
         Employee employee = searchEmployeeById(id);
 
         if (employee == null) {
-            System.out.println("Employee not found.");
+            System.out.println("[ERROR] Employee not found.");
             return false;
         }
 
@@ -80,13 +71,26 @@ public class EmployeeManager {
         employee.setPerformanceScore(performanceScore);
         employee.setStatus(status);
 
-        System.out.println("Employee updated successfully.");
+        System.out.println("[SUCCESS] Employee updated successfully.");
         return true;
+    }
+
+    public boolean deleteEmployee(int id) {
+        Employee employee = searchEmployeeById(id);
+
+        if (employee != null) {
+            employees.remove(employee);
+            System.out.println("[SUCCESS] Employee deleted successfully.");
+            return true;
+        }
+
+        System.out.println("[ERROR] Employee not found.");
+        return false;
     }
 
     public void runPeriodicEvaluation() {
         if (employees.isEmpty()) {
-            System.out.println("No employees available for evaluation.");
+            System.out.println("[ERROR] No employees available for evaluation.");
             return;
         }
 
@@ -95,18 +99,24 @@ public class EmployeeManager {
             transactions.add(transaction);
         }
 
-        System.out.println("Periodic evaluation completed.");
+        System.out.println("[SUCCESS] Periodic evaluation completed.");
     }
 
     public void viewTransactions() {
         if (transactions.isEmpty()) {
-            System.out.println("No transactions available.");
+            System.out.println("[INFO] No transactions available.");
             return;
         }
+
+        System.out.println("\n==================================================");
+        System.out.println("               TRANSACTION RECORDS                ");
+        System.out.println("==================================================");
 
         for (Transaction transaction : transactions) {
             System.out.println(transaction);
         }
+
+        System.out.println("==================================================");
     }
 
     public void loadFromFile(String fileName) {
@@ -124,7 +134,7 @@ public class EmployeeManager {
                 String[] data = line.split(",");
 
                 if (data.length < 11) {
-                    System.out.println("Skipping invalid record: " + line);
+                    System.out.println("[INFO] Skipping invalid record: " + line);
                     continue;
                 }
 
@@ -154,16 +164,18 @@ public class EmployeeManager {
                             id, name, age, phone, department, position,
                             performanceScore, status, hourlyRate, hoursWorked
                     ));
+                } else {
+                    System.out.println("[INFO] Unknown employee type skipped: " + type);
                 }
             }
 
-            System.out.println("Employees loaded successfully from file.");
+            System.out.println("[SUCCESS] Employees loaded successfully from file.");
         } catch (FileNotFoundException e) {
-            System.out.println("File not found: " + fileName);
+            System.out.println("[ERROR] File not found: " + fileName);
         } catch (IOException e) {
-            System.out.println("Error reading file: " + e.getMessage());
+            System.out.println("[ERROR] Error reading file: " + e.getMessage());
         } catch (NumberFormatException e) {
-            System.out.println("Invalid number format in file.");
+            System.out.println("[ERROR] Invalid number format in file.");
         }
     }
 
@@ -201,9 +213,9 @@ public class EmployeeManager {
                 }
             }
 
-            System.out.println("Employees saved successfully to file.");
+            System.out.println("[SUCCESS] Employees saved successfully to file.");
         } catch (IOException e) {
-            System.out.println("Error writing to file: " + e.getMessage());
+            System.out.println("[ERROR] Error writing to file: " + e.getMessage());
         }
     }
 }

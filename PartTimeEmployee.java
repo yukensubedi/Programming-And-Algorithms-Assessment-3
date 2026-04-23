@@ -49,11 +49,12 @@ public class PartTimeEmployee extends Employee {
 
     @Override
     public void displayInfo() {
-        System.out.println("Employee Type: Part-Time");
+        System.out.println("==================================================");
+        System.out.println("Employee Type     : Part-Time");
         super.displayInfo();
-        System.out.println("Hourly Rate: " + hourlyRate);
-        System.out.println("Hours Worked: " + hoursWorked);
-        System.out.println("Total Pay: " + calculatePay());
-        System.out.println("-----------------------------------");
+        System.out.println("Hourly Rate       : " + hourlyRate);
+        System.out.println("Hours Worked      : " + hoursWorked);
+        System.out.println("Total Pay         : " + calculatePay());
+        System.out.println("==================================================");
     }
 }

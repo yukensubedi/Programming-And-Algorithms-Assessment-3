@@ -36,9 +36,9 @@ public class Transaction {
     @Override
     public String toString() {
         return "Transaction ID: " + transactionId +
-               ", Employee ID: " + employeeId +
-               ", Type: " + type +
-               ", Amount: " + amount +
-               ", Reason: " + reason;
+            " | Employee ID: " + employeeId +
+            " | Type: " + type +
+            " | Amount: " + amount +
+            " | Reason: " + reason;
     }
 }

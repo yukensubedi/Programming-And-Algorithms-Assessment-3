@@ -49,11 +49,12 @@ public class FullTimeEmployee extends Employee {
 
     @Override
     public void displayInfo() {
-        System.out.println("Employee Type: Full-Time");
+        System.out.println("==================================================");
+        System.out.println("Employee Type     : Full-Time");
         super.displayInfo();
-        System.out.println("Monthly Salary: " + monthlySalary);
-        System.out.println("Bonus: " + bonus);
-        System.out.println("Total Pay: " + calculatePay());
-        System.out.println("-----------------------------------");
+        System.out.println("Monthly Salary    : " + monthlySalary);
+        System.out.println("Bonus             : " + bonus);
+        System.out.println("Total Pay         : " + calculatePay());
+        System.out.println("==================================================");
     }
 }
