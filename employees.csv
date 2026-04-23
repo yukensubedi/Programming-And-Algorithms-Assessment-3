@@ -1,0 +1,11 @@
+type,id,name,age,phone,department,position,performanceScore,status,payField1,payField2
+FullTime,101,Alex Tan,30,400000001,IT,Developer,90,Active,7000,500
+PartTime,102,Sarah Lee,22,400000002,HR,Assistant,75,Active,30,20
+FullTime,103,John Smith,35,400000003,Finance,Accountant,48,Active,6500,300
+PartTime,104,Emily Wong,24,400000004,Sales,Sales Assistant,88,Active,28,25
+FullTime,105,Michael Brown,40,400000005,Operations,Manager,92,Active,9000,1000
+PartTime,106,Olivia Chen,21,400000006,Marketing,Intern,55,Active,25,18
+FullTime,107,Daniel Kim,29,400000007,IT,System Analyst,67,Active,7200,400
+PartTime,108,Sophia Davis,23,400000008,Support,Helpdesk,45,Active,27,22
+FullTime,109,James Wilson,38,400000009,Admin,Coordinator,81,Active,6800,350
+PartTime,110,Chloe Martin,20,400000010,Design,Junior Designer,95,Active,32,15
